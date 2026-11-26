@@ -12,6 +12,7 @@ import { normalizeVpkPath } from "../src/rankMerge.js";
 import { sha256Hex } from "../src/sha256.js";
 import { extractPanoramaLayoutSource } from "../src/source2ResourceReader.js";
 import { validateShowrankArchive, validateTopbarArchive } from "../src/sourceValidation.js";
+import { TOPBAR_PLUS_STYLE_PATHS, topbarPlusUpdatedResources } from "../src/topbarPlusUpdate.js";
 import { parseVpk } from "../src/vpkReader.js";
 
 const LOCAL_PATHS = {
@@ -57,9 +58,14 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
   const expectedPaths = new Set([...topbarFiles.keys(), ...showrankFiles.keys()]);
   assert.deepEqual([...output.keys()].sort(), [...expectedPaths].sort());
   let copied = 0;
+  const updatedTopbar = topbarPlusUpdatedResources();
   for (const [path, bytes] of output) {
     if (MERGED_LAYOUT_PATHS.includes(path)) {
       assert.equal(extractPanoramaLayoutSource(bytes), MERGED_LAYOUTS[editionId][path], `${path} is not the merged layout`);
+      continue;
+    }
+    if (TOPBAR_PLUS_STYLE_PATHS.includes(path)) {
+      assert.deepEqual(bytes, updatedTopbar.get(path), `${path} is not the updated Top Bar Plus style`);
       continue;
     }
     const source = topbarFiles.get(path) || showrankFiles.get(path);
@@ -75,9 +81,10 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
     outputBytes: merged.bytes.byteLength,
     entries: output.size,
     copiedUnchanged: copied,
+    updatedTopbarStyles: TOPBAR_PLUS_STYLE_PATHS,
     mergedLayouts: MERGED_LAYOUT_PATHS
   };
-  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, 2 merged layouts`);
+  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${TOPBAR_PLUS_STYLE_PATHS.length} updated Top Bar Plus styles, 2 merged layouts`);
 }
 
 writeFileSync(new URL("report.json", outDir), `${JSON.stringify(report, null, 2)}\n`);

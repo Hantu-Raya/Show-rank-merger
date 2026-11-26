@@ -1,6 +1,6 @@
-// Merged top bar layouts for Top Bar Plus v5 + ShowRank v1.0.0.
-// Each is Top Bar Plus v5's layout plus exactly the lines ShowRank adds to the stock layout;
-// test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
+// Merged top bar layouts for Top Bar Plus v5 (build 6871 update) + ShowRank v1.0.2.
+// Each is the updated Top Bar Plus layout (src/topbarPlusUpdate.js) plus exactly the lines ShowRank adds to
+// the stock build 6871 layout; test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
 
 export const MERGED_LAYOUT_PATHS = Object.freeze([
   "panorama/layout/citadel_hud_top_bar.vxml_c",
@@ -9,7 +9,7 @@ export const MERGED_LAYOUT_PATHS = Object.freeze([
 
 export const MERGED_LAYOUTS = Object.freeze({
   alert: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.0 + Top Bar Plus v5 merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -74,10 +74,11 @@ export const MERGED_LAYOUTS = Object.freeze({
 		</Panel>
 		<CitadelObjectivesMap id="ObjectivesMap" liveGame="true" />
 		<Panel id="RejuvenatorCharges">
-			<Panel id="RejuvenatorFriendly">
+			<Panel id="RejuvenatorFriendly" onmouseout="UIHideTextTooltip()">
 				<Panel class="rejuvIcon" />
+				<Label class="rejuvTimerLabel" text="{s:rejuv_timer}" />
 			</Panel>
-			<Panel id="RejuvenatorTimer">
+			<Panel id="RejuvenatorTimer" onmouseover="CitadelUIShowTextTooltip( &apos;#citadel_rejuvenator_hud_hint&apos; )" onmouseout="CitadelUIHideTextTooltip()">
 				<Panel class="rejuvTimer">
 					<Panel id="StatusEffectsBorder" />
 					<Panel id="StatusEffectCooldownOverlay" />
@@ -98,13 +99,13 @@ export const MERGED_LAYOUTS = Object.freeze({
 				</Panel>
 				<Label id="BridgeTimerLabel" class="bridgeTimerLabel" text="..." />
 			</Panel>
-			<Panel id="RejuvenatorEnemy">
+			<Panel id="RejuvenatorEnemy" onmouseout="UIHideTextTooltip()">
 				<Panel class="rejuvIcon" />
+				<Label class="rejuvTimerLabel" text="{s:rejuv_timer}" />
 			</Panel>
 		</Panel>
 		<Panel class="KillsAndAbilityPointsContainer">
 			<Panel class="ScoreRow TeamKills LeftRightFlow">
-				<Panel class="ScoreTypeIcon" />
 				<Panel class="ScoreNumbers">
 					<Panel class="ScoreNumber">
 						<Label class="FriendlyKills KillsLabel" text="{i:friendly_kills}" />
@@ -132,7 +133,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.0 + Top Bar Plus v5 merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -273,7 +274,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 `
   }),
   no_missing: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.0 + Top Bar Plus v5 merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -336,10 +337,11 @@ export const MERGED_LAYOUTS = Object.freeze({
 		</Panel>
 		<CitadelObjectivesMap id="ObjectivesMap" liveGame="true" />
 		<Panel id="RejuvenatorCharges">
-			<Panel id="RejuvenatorFriendly">
+			<Panel id="RejuvenatorFriendly" onmouseout="UIHideTextTooltip()">
 				<Panel class="rejuvIcon" />
+				<Label class="rejuvTimerLabel" text="{s:rejuv_timer}" />
 			</Panel>
-			<Panel id="RejuvenatorTimer">
+			<Panel id="RejuvenatorTimer" onmouseover="CitadelUIShowTextTooltip( &apos;#citadel_rejuvenator_hud_hint&apos; )" onmouseout="CitadelUIHideTextTooltip()">
 				<Panel class="rejuvTimer">
 					<Panel id="StatusEffectsBorder" />
 					<Panel id="StatusEffectCooldownOverlay" />
@@ -360,13 +362,13 @@ export const MERGED_LAYOUTS = Object.freeze({
 				</Panel>
 				<Label id="BridgeTimerLabel" class="bridgeTimerLabel" text="..." />
 			</Panel>
-			<Panel id="RejuvenatorEnemy">
+			<Panel id="RejuvenatorEnemy" onmouseout="UIHideTextTooltip()">
 				<Panel class="rejuvIcon" />
+				<Label class="rejuvTimerLabel" text="{s:rejuv_timer}" />
 			</Panel>
 		</Panel>
 		<Panel class="KillsAndAbilityPointsContainer">
 			<Panel class="ScoreRow TeamKills LeftRightFlow">
-				<Panel class="ScoreTypeIcon" />
 				<Panel class="ScoreNumbers">
 					<Panel class="ScoreNumber">
 						<Label class="FriendlyKills KillsLabel" text="{i:friendly_kills}" />
@@ -394,7 +396,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.0 + Top Bar Plus v5 merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />

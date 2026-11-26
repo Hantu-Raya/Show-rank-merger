@@ -54,7 +54,7 @@ export async function validateShowrankArchive(file, bytesInput) {
   const sha256 = await sha256Hex(bytes);
   const editionId = detectShowrankEditionBySha256(sha256);
   if (!editionId || bytes.byteLength !== SHOWRANK_RELEASES[editionId].size) {
-    throw new Error(`This is not ShowRank v1.0.0. Upload ${SHOWRANK_FILE_NAMES} from GameBanana.`);
+    throw new Error(`This is not ShowRank v1.0.2. Upload ${SHOWRANK_FILE_NAMES} from GameBanana.`);
   }
   const release = SHOWRANK_RELEASES[editionId];
   const { parsed, vpkSha256 } = await readPinnedVpk(bytes, String(file?.name || release.fileName), release, "ShowRank");

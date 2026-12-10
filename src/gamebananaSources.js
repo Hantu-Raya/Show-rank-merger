@@ -1,10 +1,10 @@
-// The ShowRank v1.0.3 uploads have no file IDs yet. Replace each PENDING_UPLOAD below with the numeric
-// GameBanana file ID once uploaded (the two SHOWRANK_*_FILE_ID constants); every `fileId`, `modUrl` and `downloadUrl`
-// derives from them. If the uploads go to a different GameBanana mod page, change the *_MOD_ID constants as well.
+// GameBanana file IDs of the pinned version pair. Every `fileId`, `modUrl` and `downloadUrl` derives from the *_FILE_ID
+// constants. When pinning files that are not uploaded yet, set their *_FILE_ID to PENDING_UPLOAD: the page then links the
+// mod page and verify:release needs the local archives.
 export const PENDING_UPLOAD = "PENDING_UPLOAD";
 const TOPBAR_FILE_ID = "1928684";
-const SHOWRANK_FILE_ID = PENDING_UPLOAD;
-const SHOWRANK_NO_MISSING_FILE_ID = PENDING_UPLOAD;
+const SHOWRANK_FILE_ID = "1928840";
+const SHOWRANK_NO_MISSING_FILE_ID = "1928839";
 const TOPBAR_MOD_ID = "623518";
 const SHOWRANK_MOD_ID = "681028";
 

@@ -9,10 +9,9 @@ Live page: https://hantu-raya.github.io/Show-rank-merger/
 | Mod | File | GameBanana file |
 | --- | --- | --- |
 | Top Bar Plus v5.0xmas | `v50xmas_top_bar_plus.zip` | [1928684](https://gamebanana.com/mods/download/623518#FileInfo_1928684) |
-| ShowRank v1.0.3 | `showrank_barebones_v103.7z` | pending upload |
-| ShowRank v1.0.3 No Missing | `showrank_barebones_no_missing_v103.7z` | pending upload |
+| ShowRank v1.0.3 | `showrank_barebones_v103.7z` | [1928840](https://gamebanana.com/mods/download/681028#FileInfo_1928840) |
+| ShowRank v1.0.3 No Missing | `showrank_barebones_no_missing_v103.7z` | [1928839](https://gamebanana.com/mods/download/681028#FileInfo_1928839) |
 
-The ShowRank file IDs are `PENDING_UPLOAD` in `src/gamebananaSources.js` until the files are uploaded; the page then links the mod pages.
 
 Only these exact files are accepted. The ShowRank file you add decides the result: `topbar_rank_barebones_dir.vpk` or `topbar_rank_barebones_no_missing_dir.vpk`.
 

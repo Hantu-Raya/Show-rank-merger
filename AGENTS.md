@@ -5,7 +5,7 @@
 This static Astro + React app merges two exact GameBanana downloads into one Deadlock VPK, entirely in the browser:
 
 - Top Bar Plus v5.0xmas: `v50xmas_top_bar_plus.zip` (file 1928684).
-- ShowRank v1.0.3, one of `showrank_barebones_v103.7z` (normal) or `showrank_barebones_no_missing_v103.7z` (no MISSING tags or ENEMY MISSING alert); both file IDs pending.
+- ShowRank v1.0.3, one of `showrank_barebones_v103.7z` (normal) or `showrank_barebones_no_missing_v103.7z` (no MISSING tags or ENEMY MISSING alert): files 1928840 and 1928839.
 
 Top Bar Plus v5.0xmas copies stock game files at two builds: its stock layouts (`citadel_hud_top_bar.xml`, `citadel_hud_top_bar_player.xml`) are build 6728 plus Top Bar Plus edits (the player layout already has the 6905 `mod_christmas_broker` panel), and its stock styles (`base/citadel_hud_top_bar.css`, `base/hud.css`, `base/citadel_hud_item_bar_graph.css`) are exactly build 6905 (compared with GameTracking-Deadlock 37c2518b18). The merge moves the layouts onto the current game build (6905) with `src/topbarPlusUpdate.js` and passes the styles through; the user still uploads the unchanged v5.0xmas zip. This project does not publish Top Bar Plus on its own.
 
@@ -37,7 +37,7 @@ When either mod releases a new version: pin the new file in `src/gamebananaSourc
 
 - Keep processing browser-only. Do not add a server or upload.
 - Never edit the decompiled fixtures by hand; regenerate them from the pinned VPKs.
-- `PENDING_UPLOAD` file IDs live only in the two `SHOWRANK_*_FILE_ID` constants at the top of `src/gamebananaSources.js` (`fileId` and links derive from them). Replace them when the GameBanana uploads exist.
+- File IDs live only in the `*_FILE_ID` constants at the top of `src/gamebananaSources.js` (`fileId` and links derive from them). A file pinned before its GameBanana upload uses `PENDING_UPLOAD` until the ID exists.
 - Keep output file names and pinned hashes in `src/gamebananaSources.js` in sync with the tests.
 - Do not edit ignored build output (`dist/`, `tmp-smoke/`) or dependencies.
 

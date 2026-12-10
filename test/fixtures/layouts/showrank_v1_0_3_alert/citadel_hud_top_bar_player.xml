@@ -4,8 +4,12 @@
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
 		<include src="s2r://panorama/styles/hud_common.vcss_c" />
 		<include src="s2r://panorama/styles/citadel_hud_top_bar.vcss_c" />
+		<include src="s2r://panorama/styles/showrank_barebones_topbar.vcss_c" />
 	</styles>
-	<CitadelHudTopBarPlayer hittest="false">
+	<scripts>
+		<include src="s2r://panorama/scripts/showrank_barebones.vjs_c" />
+	</scripts>
+	<CitadelHudTopBarPlayer class="ShowRankBarebonesTopbarPlayer" hittest="false">
 		<GlobalClassListener classes="gDetailView" />
 		<Panel id="PauseIndicator">
 			<Panel id="PauseIcon" />
@@ -30,11 +34,15 @@
 					<Panel class="SoulsImage" />
 					<Label id="SoulsValue" class="SoulsValue" html="true" text="{s:gold}" />
 				</Panel>
+				<Image id="ShowRankBarebonesTopbarRankImage" visible="false" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
 				<Panel id="HeroImageArea">
 					<Panel class="HeroContentsCoinBackground" />
 					<Panel class="HeroIconContainer">
 						<CitadelHeroBadge id="HeroBadge" class="TopBar" />
 						<Panel id="FrogImage" />
+					</Panel>
+					<Panel id="ShowRankBarebonesMissingIndicator" hittest="false">
+						<Label text="MISSING" hittest="false" />
 					</Panel>
 					<Panel class="HeroContentsCoinInnerBorder" />
 				</Panel>
@@ -83,7 +91,6 @@
 			<Panel class="PlayerInfoContainer TopBottomFlow">
 				<Label class="PlayerName" text="{s:player_name}" />
 				<Label class="HeroName" text="{s:hero_name}" />
-				<Label class="HeroNameHidden" text="{g:citadel_hero_name:hero_id}" />
 				<Panel id="KDAContainer" class="TopBottomFlow">
 					<Panel class="KDALabels LeftRightFlow">
 						<Label class="StatLabel" text="#Citadel_Scoreboard_KDA_Kills" />
@@ -114,6 +121,7 @@
 			<Panel id="PlayerModsContainer" class="TopBottomFlow">
 				<CitadelModsPurchasedPanel id="mod_universal" class="mod_universal" mod_category="Universal" read_only="true" is_top_bar="true" />
 				<CitadelModsPurchasedPanel id="mod_universal_locked" class="mod_universal_locked" mod_category="Locked Universal" read_only="true" is_top_bar="true" />
+				<CitadelModsPurchasedPanel id="mod_christmas_broker" class="mod_christmas_broker" christmas_broker="true" read_only="true" is_top_bar="true" />
 			</Panel>
 		</Panel>
 		<CitadelHudTopBarLaneSwapContainer id="LaneSwapContainer" onmouseout="UIHideTextTooltip()">

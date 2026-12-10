@@ -28,7 +28,7 @@ test("the merge keeps every resource of both mods and replaces only the two shar
     layouts
   });
 
-  assert.equal(files.length, 22);
+  assert.equal(files.length, 23);
   assert.deepEqual(replacedPaths, MERGED_LAYOUT_PATHS);
   const byPath = new Map(files.map((file) => [file.path, file.bytes]));
   for (const path of TOPBAR_VPK_PATHS.filter((entry) => !MERGED_LAYOUT_PATHS.includes(entry))) {

@@ -1,6 +1,6 @@
 # ShowRank + Top Bar Plus merger
 
-ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.0.2 and Top Bar Plus v5 into one VPK that keeps both. Files are processed in the browser and are not uploaded.
+ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.0.3 and Top Bar Plus v5.0xmas into one VPK that keeps both. Files are processed in the browser and are not uploaded.
 
 Live page: https://hantu-raya.github.io/Show-rank-merger/
 
@@ -8,9 +8,11 @@ Live page: https://hantu-raya.github.io/Show-rank-merger/
 
 | Mod | File | GameBanana file |
 | --- | --- | --- |
-| Top Bar Plus v5 | `v5_top_bar_plus.zip` | [1834013](https://gamebanana.com/mods/download/623518#FileInfo_1834013) |
-| ShowRank v1.0.2 | `showrank_barebones_v102.7z` | [1905715](https://gamebanana.com/mods/download/681028#FileInfo_1905715) |
-| ShowRank v1.0.2 No Missing | `showrank_barebones_no_missing_v102.7z` | [1905716](https://gamebanana.com/mods/download/681028#FileInfo_1905716) |
+| Top Bar Plus v5.0xmas | `v50xmas_top_bar_plus.zip` | [1928684](https://gamebanana.com/mods/download/623518#FileInfo_1928684) |
+| ShowRank v1.0.3 | `showrank_barebones_v103.7z` | pending upload |
+| ShowRank v1.0.3 No Missing | `showrank_barebones_no_missing_v103.7z` | pending upload |
+
+The ShowRank file IDs are `PENDING_UPLOAD` in `src/gamebananaSources.js` until the files are uploaded; the page then links the mod pages.
 
 Only these exact files are accepted. The ShowRank file you add decides the result: `topbar_rank_barebones_dir.vpk` or `topbar_rank_barebones_no_missing_dir.vpk`.
 
@@ -18,7 +20,7 @@ Only these exact files are accepted. The ShowRank file you add decides the resul
 
 Every file from both mods is copied unchanged, except `citadel_hud_top_bar` and `citadel_hud_top_bar_player`, which both mods replace. Those two come from bundled merged layouts that contain both mods' additions (`src/mergedLayouts.js`), checked against layouts decompiled from both releases.
 
-Top Bar Plus v5 copies some stock game files from an older Deadlock build. In the merged VPK they are updated to the current build (6871, November 26 2026): the top bar layouts get Valve's changes, including the game's rejuvenator countdown labels next to Top Bar Plus's own timer, and the two stock style copies (`base/citadel_hud_top_bar`, `base/hud`) are the current game styles (`src/topbarPlusUpdate.js`).
+Top Bar Plus v5.0xmas copies some stock game files. Its stock style copies (`base/citadel_hud_top_bar`, `base/hud`, `base/citadel_hud_item_bar_graph`) already are the current game build (6905, December 10 2026) and pass through unchanged. Its two stock layout copies are still build 6728 plus Top Bar Plus's edits, so in the merged VPK the top bar layouts get Valve's changes up to 6905, including the game's rejuvenator countdown labels next to Top Bar Plus's own timer (`src/topbarPlusUpdate.js`).
 
 ## Development
 

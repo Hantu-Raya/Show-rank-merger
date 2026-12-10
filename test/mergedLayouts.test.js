@@ -21,14 +21,14 @@ for (const editionId of ["alert", "no_missing"]) {
     const name = LAYOUT_NAMES[path];
     const merged = lines(MERGED_LAYOUTS[editionId][path]);
     const topbar = lines(TOPBAR_PLUS_LAYOUTS[path]);
-    const showrank = lines(fixture(`showrank_v1_0_2_${editionId}`, name));
+    const showrank = lines(fixture(`showrank_v1_0_3_${editionId}`, name));
 
     test(`${editionId} ${name} keeps every updated Top Bar Plus line in order`, () => {
-      assertSubsequence(merged, topbar, "Top Bar Plus (build 6871 update)");
+      assertSubsequence(merged, topbar, "Top Bar Plus v5.0xmas (build 6905 update)");
     });
 
-    test(`${editionId} ${name} keeps every ShowRank v1.0.2 line in order`, () => {
-      assertSubsequence(merged, showrank, "ShowRank v1.0.2");
+    test(`${editionId} ${name} keeps every ShowRank v1.0.3 line in order`, () => {
+      assertSubsequence(merged, showrank, "ShowRank v1.0.3");
     });
 
     test(`${editionId} ${name} adds nothing that neither mod has, and nothing twice`, () => {
@@ -42,6 +42,13 @@ for (const editionId of ["alert", "no_missing"]) {
     });
   }
 }
+
+test("the 6905 mod_christmas_broker top bar panel is in the merged player layout exactly once", () => {
+  for (const editionId of ["alert", "no_missing"]) {
+    const player = MERGED_LAYOUTS[editionId]["panorama/layout/citadel_hud_top_bar_player.vxml_c"];
+    assert.equal(player.match(/id="mod_christmas_broker"/g)?.length, 1, editionId);
+  }
+});
 
 test("the merged root keeps the one Top Bar Plus onload and the player keeps the ShowRank script", () => {
   for (const editionId of ["alert", "no_missing"]) {

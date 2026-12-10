@@ -12,7 +12,7 @@ import { normalizeVpkPath } from "../src/rankMerge.js";
 import { sha256Hex } from "../src/sha256.js";
 import { extractPanoramaLayoutSource } from "../src/source2ResourceReader.js";
 import { validateShowrankArchive, validateTopbarArchive } from "../src/sourceValidation.js";
-import { TOPBAR_PLUS_STYLE_PATHS, topbarPlusUpdatedResources } from "../src/topbarPlusUpdate.js";
+import { TOPBAR_PLUS_STOCK_STYLE_SHA256 } from "../src/topbarPlusUpdate.js";
 import { parseVpk } from "../src/vpkReader.js";
 
 const LOCAL_PATHS = {
@@ -26,6 +26,7 @@ async function load(key, release) {
     console.log(`Reading ${LOCAL_PATHS[key]}`);
     return { name: basename(LOCAL_PATHS[key]), bytes: new Uint8Array(readFileSync(LOCAL_PATHS[key])) };
   }
+  assert.ok(release.downloadUrl, `${release.label} has no GameBanana file ID yet (PENDING_UPLOAD): set TOPBAR_ARCHIVE, SHOWRANK_ARCHIVE and SHOWRANK_NO_MISSING_ARCHIVE to local copies`);
   console.log(`Downloading ${release.fileName} (${release.downloadUrl})`);
   const response = await fetch(release.downloadUrl, { redirect: "follow" });
   assert.equal(response.ok, true, `${release.downloadUrl} returned ${response.status}`);
@@ -58,14 +59,16 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
   const expectedPaths = new Set([...topbarFiles.keys(), ...showrankFiles.keys()]);
   assert.deepEqual([...output.keys()].sort(), [...expectedPaths].sort());
   let copied = 0;
-  const updatedTopbar = topbarPlusUpdatedResources();
+  let stockStyles = 0;
   for (const [path, bytes] of output) {
     if (MERGED_LAYOUT_PATHS.includes(path)) {
       assert.equal(extractPanoramaLayoutSource(bytes), MERGED_LAYOUTS[editionId][path], `${path} is not the merged layout`);
       continue;
     }
-    if (TOPBAR_PLUS_STYLE_PATHS.includes(path)) {
-      assert.deepEqual(bytes, updatedTopbar.get(path), `${path} is not the updated Top Bar Plus style`);
+    if (path in TOPBAR_PLUS_STOCK_STYLE_SHA256) {
+      assert.equal(await sha256Hex(bytes), TOPBAR_PLUS_STOCK_STYLE_SHA256[path], `${path} is not the pinned build 6905 stock style`);
+      assert.deepEqual(bytes, topbarFiles.get(path), `${path} changed while copying`);
+      stockStyles += 1;
       continue;
     }
     const source = topbarFiles.get(path) || showrankFiles.get(path);
@@ -81,10 +84,10 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
     outputBytes: merged.bytes.byteLength,
     entries: output.size,
     copiedUnchanged: copied,
-    updatedTopbarStyles: TOPBAR_PLUS_STYLE_PATHS,
+    stockStylesPassedThrough: Object.keys(TOPBAR_PLUS_STOCK_STYLE_SHA256),
     mergedLayouts: MERGED_LAYOUT_PATHS
   };
-  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${TOPBAR_PLUS_STYLE_PATHS.length} updated Top Bar Plus styles, 2 merged layouts`);
+  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${stockStyles} build 6905 stock styles passed through, 2 merged layouts`);
 }
 
 writeFileSync(new URL("report.json", outDir), `${JSON.stringify(report, null, 2)}\n`);

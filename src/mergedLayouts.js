@@ -1,6 +1,6 @@
-// Merged top bar layouts for Top Bar Plus v5 (build 6871 update) + ShowRank v1.0.2.
+// Merged top bar layouts for Top Bar Plus v5.0xmas (build 6905 update) + ShowRank v1.0.3.
 // Each is the updated Top Bar Plus layout (src/topbarPlusUpdate.js) plus exactly the lines ShowRank adds to
-// the stock build 6871 layout; test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
+// the stock build 6905 layout; test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
 
 export const MERGED_LAYOUT_PATHS = Object.freeze([
   "panorama/layout/citadel_hud_top_bar.vxml_c",
@@ -9,7 +9,7 @@ export const MERGED_LAYOUT_PATHS = Object.freeze([
 
 export const MERGED_LAYOUTS = Object.freeze({
   alert: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -133,7 +133,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -257,6 +257,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 			<Panel id="PlayerModsContainer" class="TopBottomFlow">
 				<CitadelModsPurchasedPanel id="mod_universal" class="mod_universal" mod_category="Universal" read_only="true" is_top_bar="true" />
 				<CitadelModsPurchasedPanel id="mod_universal_locked" class="mod_universal_locked" mod_category="Locked Universal" read_only="true" is_top_bar="true" />
+				<CitadelModsPurchasedPanel id="mod_christmas_broker" class="mod_christmas_broker" christmas_broker="true" read_only="true" is_top_bar="true" />
 			</Panel>
 		</Panel>
 		<CitadelHudTopBarLaneSwapContainer id="LaneSwapContainer" onmouseout="UIHideTextTooltip()">
@@ -274,7 +275,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 `
   }),
   no_missing: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -396,7 +397,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.2 + Top Bar Plus v5 (build 6871 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -517,6 +518,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 			<Panel id="PlayerModsContainer" class="TopBottomFlow">
 				<CitadelModsPurchasedPanel id="mod_universal" class="mod_universal" mod_category="Universal" read_only="true" is_top_bar="true" />
 				<CitadelModsPurchasedPanel id="mod_universal_locked" class="mod_universal_locked" mod_category="Locked Universal" read_only="true" is_top_bar="true" />
+				<CitadelModsPurchasedPanel id="mod_christmas_broker" class="mod_christmas_broker" christmas_broker="true" read_only="true" is_top_bar="true" />
 			</Panel>
 		</Panel>
 		<CitadelHudTopBarLaneSwapContainer id="LaneSwapContainer" onmouseout="UIHideTextTooltip()">

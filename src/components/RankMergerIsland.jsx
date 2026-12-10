@@ -178,8 +178,8 @@ export default function RankMergerIsland({ gitCommitInfo = null }) {
             <span className="h1-topbar">Top Bar Plus</span>
           </h1>
           <p className="lede">
-            Both mods replace the same two top bar layouts, so with both installed one of them loses its top bar. Merge ShowRank v1.0.2
-            and Top Bar Plus v5 into one VPK that keeps both. The merged top bar also has the game's November 26 changes. Your files stay in
+            Both mods replace the same two top bar layouts, so with both installed one of them loses its top bar. Merge ShowRank v1.0.3
+            and Top Bar Plus v5.0xmas into one VPK that keeps both. The merged top bar also has the game's December 10 changes. Your files stay in
             your browser.
           </p>
           <ul className="chips" aria-label="What you keep">
@@ -206,14 +206,14 @@ export default function RankMergerIsland({ gitCommitInfo = null }) {
       <section className="merge" aria-labelledby="merge-title">
         <h2 id="merge-title" className="section-title">Merge in three steps</h2>
         <ol className="steps">
-          <FileStep number="1" tone="topbar" title="Top Bar Plus v5" inputId="topbar-file" accept=".zip,application/zip" slot={topbar} disabled={isBuilding} onFile={handleTopbar}>
+          <FileStep number="1" tone="topbar" title="Top Bar Plus v5.0xmas" inputId="topbar-file" accept=".zip,application/zip" slot={topbar} disabled={isBuilding} onFile={handleTopbar}>
             <p>
               Download <a href={TOPBAR_SOURCE.modUrl} target="_blank" rel="noreferrer"><code>{TOPBAR_SOURCE.fileName}</code></a> from
               GameBanana and add it unchanged.
             </p>
           </FileStep>
 
-          <FileStep number="2" tone="showrank" title="ShowRank v1.0.2" inputId="showrank-file" accept=".7z,application/x-7z-compressed" slot={showrank} disabled={isBuilding} onFile={handleShowrank}>
+          <FileStep number="2" tone="showrank" title="ShowRank v1.0.3" inputId="showrank-file" accept=".7z,application/x-7z-compressed" slot={showrank} disabled={isBuilding} onFile={handleShowrank}>
             <p>Add one of the two downloads. Your result matches it.</p>
             <ul className="choices">
               <li>

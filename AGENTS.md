@@ -5,7 +5,7 @@
 This static Astro + React app merges two exact GameBanana downloads into one Deadlock VPK, entirely in the browser:
 
 - Top Bar Plus v5.0xmas: `v50xmas_top_bar_plus.zip` (file 1928684).
-- ShowRank v1.1.0, one of `showrank_barebones_v110.7z` (normal) or `showrank_barebones_no_missing_v110.7z` (no MISSING tags or ENEMY MISSING alert): pinned before their upload (`PENDING_UPLOAD`).
+- ShowRank v1.1.0, one of `showrank_barebones_v110.7z` (normal) or `showrank_barebones_no_missing_v110.7z` (no MISSING tags or ENEMY MISSING alert): files 1948436 and 1948435.
 
 Top Bar Plus v5.0xmas copies stock game files at two builds: its stock layouts (`citadel_hud_top_bar.xml`, `citadel_hud_top_bar_player.xml`) are build 6728 plus Top Bar Plus edits (the player layout already has the 6905 `mod_christmas_broker` panel), and its stock styles (`base/citadel_hud_top_bar.css`, `base/hud.css`, `base/citadel_hud_item_bar_graph.css`) are exactly build 6905 (compared with GameTracking-Deadlock 37c2518b18). The merge moves the layouts onto the current game build (6905) with `src/topbarPlusUpdate.js` and passes the styles through; the user still uploads the unchanged v5.0xmas zip. This project does not publish Top Bar Plus on its own.
 

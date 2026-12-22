@@ -3,8 +3,8 @@
 // mod page and verify:release needs the local archives.
 export const PENDING_UPLOAD = "PENDING_UPLOAD";
 const TOPBAR_FILE_ID = "1928684";
-const SHOWRANK_FILE_ID = PENDING_UPLOAD;
-const SHOWRANK_NO_MISSING_FILE_ID = PENDING_UPLOAD;
+const SHOWRANK_FILE_ID = "1948436";
+const SHOWRANK_NO_MISSING_FILE_ID = "1948435";
 const TOPBAR_MOD_ID = "623518";
 const SHOWRANK_MOD_ID = "681028";
 

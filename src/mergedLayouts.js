@@ -27,6 +27,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 		<GlobalClassListener classes="gDetailView gShopOpen gScoreboardOpen gStreetBrawl gPVE" />
 		<Panel id="ShowRankBarebonesNotificationRoot" hittest="false" />
 		<CitadelHTMLPanel id="ShowRankBarebonesSettingsPage" class="ShowRankBarebonesTotalsChart" visible="false" hittest="false" acceptsfocus="false" />
+		<Panel id="ShowRankBarebonesMatchSensor" hittest="false" />
 		<Panel id="GradientBacker" />
 		<Panel class="GameClock">
 			<Label class="GameTime" id="GameTime" text="{s:game_clock}" />
@@ -149,10 +150,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 		<include src="s2r://panorama/styles/citadel_hud_top_bar.vcss_c" />
 		<include src="s2r://panorama/styles/showrank_barebones_topbar.vcss_c" />
 	</styles>
-	<scripts>
-		<include src="s2r://panorama/scripts/showrank_barebones.vjs_c" />
-	</scripts>
-	<CitadelHudTopBarPlayer class="ShowRankBarebonesTopbarPlayer" hittest="false">
+	<CitadelHudTopBarPlayer hittest="false" onload="var card = $.GetContextPanel(), owner = card; while (owner &amp;&amp; !owner.ShowRankBarebonesCardAdded) owner = owner.GetParent(); if (owner) owner.ShowRankBarebonesCardAdded(card);">
 		<GlobalClassListener classes="gDetailView" />
 		<Panel id="PauseIndicator">
 			<Panel id="PauseIcon" />
@@ -161,7 +159,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 		<Panel class="VoiceBar" />
 		<Panel id="PlayerDetailsContainer" onmouseover="CitadelTopDownScoreboardPlayerHovered();">
 			<Panel id="KillStreakContainer" hittest="false">
-				<ParticleScenePanel id="KillStreakParticlePanel" particleonly="false" particleName="particles/ui/ui_topbar_killstreak_stylized.vpcf" fov="33" lookAt="0 0 0" squarePixels="true" renderdeferred="true" deferredalpha="true" />
+				<ParticleScenePanel id="KillStreakParticlePanel" particleName="particles/ui/ui_topbar_killstreak_stylized.vpcf" fov="33" lookAt="0 0 0" squarePixels="true" renderdeferred="true" deferredalpha="true" />
 				<Panel id="KillStreakText">
 					<Label class="KillStreakNum" text="#kill_hype_KillStreak_count" />
 					<Panel class="KillStreakLabelContainer">
@@ -304,6 +302,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	<CitadelHudTopBar hittest="false" onload="if ($.TopbarRankHudRootLoaded) $.TopbarRankHudRootLoaded(&apos;topbar_root_onload&apos;);">
 		<GlobalClassListener classes="gDetailView gShopOpen gScoreboardOpen gStreetBrawl gPVE" />
 		<CitadelHTMLPanel id="ShowRankBarebonesSettingsPage" class="ShowRankBarebonesTotalsChart" visible="false" hittest="false" acceptsfocus="false" />
+		<Panel id="ShowRankBarebonesMatchSensor" hittest="false" />
 		<Panel id="GradientBacker" />
 		<Panel class="GameClock">
 			<Label class="GameTime" id="GameTime" text="{s:game_clock}" />
@@ -426,10 +425,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 		<include src="s2r://panorama/styles/citadel_hud_top_bar.vcss_c" />
 		<include src="s2r://panorama/styles/showrank_barebones_topbar.vcss_c" />
 	</styles>
-	<scripts>
-		<include src="s2r://panorama/scripts/showrank_barebones.vjs_c" />
-	</scripts>
-	<CitadelHudTopBarPlayer class="ShowRankBarebonesTopbarPlayer" hittest="false">
+	<CitadelHudTopBarPlayer hittest="false" onload="var card = $.GetContextPanel(), owner = card; while (owner &amp;&amp; !owner.ShowRankBarebonesCardAdded) owner = owner.GetParent(); if (owner) owner.ShowRankBarebonesCardAdded(card);">
 		<GlobalClassListener classes="gDetailView" />
 		<Panel id="PauseIndicator">
 			<Panel id="PauseIcon" />
@@ -438,7 +434,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 		<Panel class="VoiceBar" />
 		<Panel id="PlayerDetailsContainer" onmouseover="CitadelTopDownScoreboardPlayerHovered();">
 			<Panel id="KillStreakContainer" hittest="false">
-				<ParticleScenePanel id="KillStreakParticlePanel" particleonly="false" particleName="particles/ui/ui_topbar_killstreak_stylized.vpcf" fov="33" lookAt="0 0 0" squarePixels="true" renderdeferred="true" deferredalpha="true" />
+				<ParticleScenePanel id="KillStreakParticlePanel" particleName="particles/ui/ui_topbar_killstreak_stylized.vpcf" fov="33" lookAt="0 0 0" squarePixels="true" renderdeferred="true" deferredalpha="true" />
 				<Panel id="KillStreakText">
 					<Label class="KillStreakNum" text="#kill_hype_KillStreak_count" />
 					<Panel class="KillStreakLabelContainer">

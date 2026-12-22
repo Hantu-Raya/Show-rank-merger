@@ -1,4 +1,4 @@
-<!-- xml reconstructed by Source 2 Viewer 19.2.0.0 - https://valveresourceformat.github.io -->
+<!-- xml reconstructed by Source 2 Viewer - https://valveresourceformat.github.io -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -15,6 +15,7 @@
 		<GlobalClassListener classes="gDetailView gShopOpen gScoreboardOpen gStreetBrawl gPVE" />
 		<Panel id="ShowRankBarebonesNotificationRoot" hittest="false" />
 		<CitadelHTMLPanel id="ShowRankBarebonesSettingsPage" class="ShowRankBarebonesTotalsChart" visible="false" hittest="false" acceptsfocus="false" />
+		<Panel id="ShowRankBarebonesMatchSensor" hittest="false" />
 		<Panel id="GradientBacker" />
 		<Panel class="GameClock">
 			<Label class="GameTime" id="GameTime" text="{s:game_clock}" />

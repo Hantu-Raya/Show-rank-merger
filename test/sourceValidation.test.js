@@ -16,8 +16,8 @@ test("ShowRank is pinned to the ShowRank v1.1.0 files", () => {
   assert.deepEqual(
     Object.entries(SHOWRANK_RELEASES).map(([editionId, release]) => [editionId, release.fileId, release.fileName, release.size, release.md5, release.sha256, release.vpkSha256, release.archiveMember]),
     [
-      ["alert", PENDING_UPLOAD, "showrank_barebones_v110.7z", 65273, "94f2e71653a56c2d97d36491f6717534", "29694eec4c0f22d7a419c3ce3ba5c266d2f832f154f5a96948888e884656924d", "d315846e805323e9bd30b2e6ba5c623c7164ff4086bf69a6f996edb2b769d35f", "showrank_barebones_dir.vpk"],
-      ["no_missing", PENDING_UPLOAD, "showrank_barebones_no_missing_v110.7z", 61469, "6ca8d6b0da702bcb1f8391169885dd3a", "a8390ecf579c0fab87d8ebab7967575724fc1867b4e6044b1a8a8125e4c7a7f2", "d8c2c6a64a75a47b6ca1a7d59c326aa7aa88d9598c490a90341e9dd1230b879c", "showrank_barebones_no_missing_dir.vpk"]
+      ["alert", PENDING_UPLOAD, "showrank_barebones_v110.7z", 52785, "4053f0b4b7bba18093dd71cd807f1de6", "8cbdb8f8c19423d84da8e84f6266d21eeacb8d3eaa6b7c7bc8e281e8aa13ba6c", "651fd47112fd0819c78eb5b2aba9a2c00f1153c4f47ddbbbd320ca64be1e17e9", "showrank_barebones_dir.vpk"],
+      ["no_missing", PENDING_UPLOAD, "showrank_barebones_no_missing_v110.7z", 50982, "32add54eb13ae07c1f1fd4e5c7d5b109", "31bb09d9a93dffef8a3280fd934febdba1110ad20d008b732c773e51ece8cc46", "37cf7e3935f0555a6a7a12e735861d43754e5d9305247d828cb84c9b455e7dd1", "showrank_barebones_no_missing_dir.vpk"]
     ]
   );
   assert.equal(SHOWRANK_VPK_PATHS.length, 10);

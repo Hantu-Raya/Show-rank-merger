@@ -57,7 +57,7 @@ test("the 6905 mod_christmas_broker top bar panel is in the merged player layout
   }
 });
 
-test("the merged root keeps the one Top Bar Plus onload and both layouts load the ShowRank script", () => {
+test("the merged root loads both scripts, and a player card runs only its ShowRank onload", () => {
   for (const editionId of ["alert", "no_missing"]) {
     const root = MERGED_LAYOUTS[editionId]["panorama/layout/citadel_hud_top_bar.vxml_c"];
     const player = MERGED_LAYOUTS[editionId]["panorama/layout/citadel_hud_top_bar_player.vxml_c"];
@@ -66,8 +66,10 @@ test("the merged root keeps the one Top Bar Plus onload and both layouts load th
     assert.equal(root.match(/topbar_rank_hud\.vjs_c/g)?.length, 1);
     assert.equal(root.match(/showrank_barebones\.vjs_c/g)?.length, 1);
     assert.equal(root.match(/id="ShowRankBarebonesSettingsPage"/g)?.length, 1, "the top bar rank switch needs its settings page");
-    assert.equal(player.match(/showrank_barebones\.vjs_c/g)?.length, 1);
-    assert.doesNotMatch(player, /onload=/);
+    assert.equal(root.match(/id="ShowRankBarebonesMatchSensor"/g)?.length, 1);
+    assert.doesNotMatch(player, /<scripts>|\.vjs_c/);
+    assert.equal(player.match(/onload=/g)?.length, 1);
+    assert.match(player, /<CitadelHudTopBarPlayer [^>]*onload="[^"]*ShowRankBarebonesCardAdded\(card\);"/);
   }
 });
 

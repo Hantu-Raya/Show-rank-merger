@@ -3,8 +3,8 @@
 // mod page and verify:release needs the local archives.
 export const PENDING_UPLOAD = "PENDING_UPLOAD";
 const TOPBAR_FILE_ID = "1928684";
-const SHOWRANK_FILE_ID = "1928840";
-const SHOWRANK_NO_MISSING_FILE_ID = "1928839";
+const SHOWRANK_FILE_ID = PENDING_UPLOAD;
+const SHOWRANK_NO_MISSING_FILE_ID = PENDING_UPLOAD;
 const TOPBAR_MOD_ID = "623518";
 const SHOWRANK_MOD_ID = "681028";
 
@@ -29,26 +29,26 @@ export const TOPBAR_SOURCE = Object.freeze({
 // It never refers to missing rank or API data.
 export const SHOWRANK_RELEASES = Object.freeze({
   alert: Object.freeze({
-    label: "ShowRank v1.0.3",
+    label: "ShowRank v1.1.0",
     fileId: SHOWRANK_FILE_ID,
     ...gamebananaLinks(SHOWRANK_MOD_ID, SHOWRANK_FILE_ID),
-    fileName: "showrank_barebones_v103.7z",
-    size: 51366,
-    md5: "5b5094646bc2f4e2983af7a2c505a6f6",
-    sha256: "d3ea5c4f4946e19b0bf368adba0b7b1806c231fbfefa393f5a72230f07127d0e",
-    vpkSha256: "1d57ace0e6cd1c86bceffe250cc50db2db7738734eed8c3a76240b50c5def9e4",
+    fileName: "showrank_barebones_v110.7z",
+    size: 65273,
+    md5: "94f2e71653a56c2d97d36491f6717534",
+    sha256: "29694eec4c0f22d7a419c3ce3ba5c266d2f832f154f5a96948888e884656924d",
+    vpkSha256: "d315846e805323e9bd30b2e6ba5c623c7164ff4086bf69a6f996edb2b769d35f",
     archiveMember: "showrank_barebones_dir.vpk",
     outputFileName: "topbar_rank_barebones_dir.vpk"
   }),
   no_missing: Object.freeze({
-    label: "ShowRank v1.0.3 No Missing",
+    label: "ShowRank v1.1.0 No Missing",
     fileId: SHOWRANK_NO_MISSING_FILE_ID,
     ...gamebananaLinks(SHOWRANK_MOD_ID, SHOWRANK_NO_MISSING_FILE_ID),
-    fileName: "showrank_barebones_no_missing_v103.7z",
-    size: 47550,
-    md5: "fe1cf56ed1da85fa4e837ea2244f792c",
-    sha256: "c128946045f344e679d80f8531f22e3d34f0e5d4901249199091c017e5de43b5",
-    vpkSha256: "d2d6e808f61f2d5250fb51a7b439b698133ecd1cf2c8c97ccfb4fd74be30e839",
+    fileName: "showrank_barebones_no_missing_v110.7z",
+    size: 61469,
+    md5: "6ca8d6b0da702bcb1f8391169885dd3a",
+    sha256: "a8390ecf579c0fab87d8ebab7967575724fc1867b4e6044b1a8a8125e4c7a7f2",
+    vpkSha256: "d8c2c6a64a75a47b6ca1a7d59c326aa7aa88d9598c490a90341e9dd1230b879c",
     archiveMember: "showrank_barebones_no_missing_dir.vpk",
     outputFileName: "topbar_rank_barebones_no_missing_dir.vpk"
   })

@@ -1,4 +1,4 @@
-// Merged top bar layouts for Top Bar Plus v5.0xmas (build 6905 update) + ShowRank v1.0.3.
+// Merged top bar layouts for Top Bar Plus v5.0xmas (build 6905 update) + ShowRank v1.1.0.
 // Each is the updated Top Bar Plus layout (src/topbarPlusUpdate.js) plus exactly the lines ShowRank adds to
 // the stock build 6905 layout; test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
 
@@ -9,7 +9,7 @@ export const MERGED_LAYOUT_PATHS = Object.freeze([
 
 export const MERGED_LAYOUTS = Object.freeze({
   alert: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -21,10 +21,12 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</styles>
 	<scripts>
 		<include src="s2r://panorama/scripts/topbar_rank_hud.vjs_c" />
+		<include src="s2r://panorama/scripts/showrank_barebones.vjs_c" />
 	</scripts>
 	<CitadelHudTopBar hittest="false" onload="if ($.TopbarRankHudRootLoaded) $.TopbarRankHudRootLoaded(&apos;topbar_root_onload&apos;);">
 		<GlobalClassListener classes="gDetailView gShopOpen gScoreboardOpen gStreetBrawl gPVE" />
 		<Panel id="ShowRankBarebonesNotificationRoot" hittest="false" />
+		<CitadelHTMLPanel id="ShowRankBarebonesSettingsPage" class="ShowRankBarebonesTotalsChart" visible="false" hittest="false" acceptsfocus="false" />
 		<Panel id="GradientBacker" />
 		<Panel class="GameClock">
 			<Label class="GameTime" id="GameTime" text="{s:game_clock}" />
@@ -51,7 +53,13 @@ export const MERGED_LAYOUTS = Object.freeze({
 		</Panel>
 		<Panel id="ShowRankBarebonesTeamAverageLayer" class="ShowRankBarebonesTeamAverageLayer" hittest="false">
 			<Image id="ShowRankBarebonesAverageFriendlyImage" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageFriendlyImage ShowRankBarebonesTeamAverageRankVisible" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel id="ShowRankBarebonesAverageFriendlyImageBadge" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageFriendlyImage ShowRankBarebonesTeamAverageRankVisible" style="visibility: collapse;" hittest="false" hittestchildren="false">
+				<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" />
+			</Panel>
 			<Image id="ShowRankBarebonesAverageEnemyImage" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageEnemyImage ShowRankBarebonesTeamAverageRankVisible" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel id="ShowRankBarebonesAverageEnemyImageBadge" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageEnemyImage ShowRankBarebonesTeamAverageRankVisible" style="visibility: collapse;" hittest="false" hittestchildren="false">
+				<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" />
+			</Panel>
 		</Panel>
 		<Panel id="StretBrawlContainer">
 			<Label class="roundTitle" text="#Citadel_StreetBrawl_RoundTitle" />
@@ -133,7 +141,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -169,7 +177,12 @@ export const MERGED_LAYOUTS = Object.freeze({
 					<Panel class="SoulsImage" />
 					<Label id="SoulsValue" class="SoulsValue" html="true" text="{s:gold}" />
 				</Panel>
+				<Label id="ShowRankBarebonesTopbarPlayerName" text="{s:player_name}" hittest="false" style="visibility: collapse;" />
 				<Image id="ShowRankBarebonesTopbarRankImage" visible="false" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel id="ShowRankBarebonesTopbarRankImageBadge" style="visibility: collapse;" hittest="false" hittestchildren="false">
+					<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" style="ui-scale: 18.75%;" />
+				</Panel>
+				<Panel id="ShowRankBarebonesTopbarRankSpinner" hittest="false" style="visibility: collapse;" />
 				<Panel id="HeroImageArea">
 					<Panel class="HeroContentsCoinBackground" />
 					<Panel class="HeroIconContainer">
@@ -275,7 +288,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 `
   }),
   no_missing: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -286,9 +299,11 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</styles>
 	<scripts>
 		<include src="s2r://panorama/scripts/topbar_rank_hud.vjs_c" />
+		<include src="s2r://panorama/scripts/showrank_barebones.vjs_c" />
 	</scripts>
 	<CitadelHudTopBar hittest="false" onload="if ($.TopbarRankHudRootLoaded) $.TopbarRankHudRootLoaded(&apos;topbar_root_onload&apos;);">
 		<GlobalClassListener classes="gDetailView gShopOpen gScoreboardOpen gStreetBrawl gPVE" />
+		<CitadelHTMLPanel id="ShowRankBarebonesSettingsPage" class="ShowRankBarebonesTotalsChart" visible="false" hittest="false" acceptsfocus="false" />
 		<Panel id="GradientBacker" />
 		<Panel class="GameClock">
 			<Label class="GameTime" id="GameTime" text="{s:game_clock}" />
@@ -315,7 +330,13 @@ export const MERGED_LAYOUTS = Object.freeze({
 		</Panel>
 		<Panel id="ShowRankBarebonesTeamAverageLayer" class="ShowRankBarebonesTeamAverageLayer" hittest="false">
 			<Image id="ShowRankBarebonesAverageFriendlyImage" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageFriendlyImage ShowRankBarebonesTeamAverageRankVisible" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel id="ShowRankBarebonesAverageFriendlyImageBadge" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageFriendlyImage ShowRankBarebonesTeamAverageRankVisible" style="visibility: collapse;" hittest="false" hittestchildren="false">
+				<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" />
+			</Panel>
 			<Image id="ShowRankBarebonesAverageEnemyImage" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageEnemyImage ShowRankBarebonesTeamAverageRankVisible" scaling="stretch-to-fit-preserve-aspect" hittest="false" />
+			<Panel id="ShowRankBarebonesAverageEnemyImageBadge" class="ShowRankBarebonesTeamAverageRankImage ShowRankBarebonesTeamAverageEnemyImage ShowRankBarebonesTeamAverageRankVisible" style="visibility: collapse;" hittest="false" hittestchildren="false">
+				<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" />
+			</Panel>
 		</Panel>
 		<Panel id="StretBrawlContainer">
 			<Label class="roundTitle" text="#Citadel_StreetBrawl_RoundTitle" />
@@ -397,7 +418,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.0.3 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -433,7 +454,12 @@ export const MERGED_LAYOUTS = Object.freeze({
 					<Panel class="SoulsImage" />
 					<Label id="SoulsValue" class="SoulsValue" html="true" text="{s:gold}" />
 				</Panel>
+				<Label id="ShowRankBarebonesTopbarPlayerName" text="{s:player_name}" hittest="false" style="visibility: collapse;" />
 				<Image id="ShowRankBarebonesTopbarRankImage" visible="false" hittest="false" scaling="stretch-to-fit-preserve-aspect" />
+				<Panel id="ShowRankBarebonesTopbarRankImageBadge" style="visibility: collapse;" hittest="false" hittestchildren="false">
+					<CitadelRankedBadgeMini class="ShowRankBarebonesGameBadge" style="ui-scale: 18.75%;" />
+				</Panel>
+				<Panel id="ShowRankBarebonesTopbarRankSpinner" hittest="false" style="visibility: collapse;" />
 				<Panel id="HeroImageArea">
 					<Panel class="HeroContentsCoinBackground" />
 					<Panel class="HeroIconContainer">

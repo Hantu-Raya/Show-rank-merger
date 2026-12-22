@@ -178,7 +178,7 @@ export default function RankMergerIsland({ gitCommitInfo = null }) {
             <span className="h1-topbar">Top Bar Plus</span>
           </h1>
           <p className="lede">
-            Both mods replace the same two top bar layouts, so with both installed one of them loses its top bar. Merge ShowRank v1.0.3
+            Both mods replace the same two top bar layouts, so with both installed one of them loses its top bar. Merge ShowRank v1.1.0
             and Top Bar Plus v5.0xmas into one VPK that keeps both. The merged top bar also has the game's December 10 changes. Your files stay in
             your browser.
           </p>
@@ -213,7 +213,7 @@ export default function RankMergerIsland({ gitCommitInfo = null }) {
             </p>
           </FileStep>
 
-          <FileStep number="2" tone="showrank" title="ShowRank v1.0.3" inputId="showrank-file" accept=".7z,application/x-7z-compressed" slot={showrank} disabled={isBuilding} onFile={handleShowrank}>
+          <FileStep number="2" tone="showrank" title="ShowRank v1.1.0" inputId="showrank-file" accept=".7z,application/x-7z-compressed" slot={showrank} disabled={isBuilding} onFile={handleShowrank}>
             <p>Add one of the two downloads. Your result matches it.</p>
             <ul className="choices">
               <li>

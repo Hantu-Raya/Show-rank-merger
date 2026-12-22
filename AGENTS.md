@@ -5,7 +5,7 @@
 This static Astro + React app merges two exact GameBanana downloads into one Deadlock VPK, entirely in the browser:
 
 - Top Bar Plus v5.0xmas: `v50xmas_top_bar_plus.zip` (file 1928684).
-- ShowRank v1.0.3, one of `showrank_barebones_v103.7z` (normal) or `showrank_barebones_no_missing_v103.7z` (no MISSING tags or ENEMY MISSING alert): files 1928840 and 1928839.
+- ShowRank v1.1.0, one of `showrank_barebones_v110.7z` (normal) or `showrank_barebones_no_missing_v110.7z` (no MISSING tags or ENEMY MISSING alert): pinned before their upload (`PENDING_UPLOAD`).
 
 Top Bar Plus v5.0xmas copies stock game files at two builds: its stock layouts (`citadel_hud_top_bar.xml`, `citadel_hud_top_bar_player.xml`) are build 6728 plus Top Bar Plus edits (the player layout already has the 6905 `mod_christmas_broker` panel), and its stock styles (`base/citadel_hud_top_bar.css`, `base/hud.css`, `base/citadel_hud_item_bar_graph.css`) are exactly build 6905 (compared with GameTracking-Deadlock 37c2518b18). The merge moves the layouts onto the current game build (6905) with `src/topbarPlusUpdate.js` and passes the styles through; the user still uploads the unchanged v5.0xmas zip. This project does not publish Top Bar Plus on its own.
 
@@ -23,7 +23,7 @@ There is no source compilation, Closure step, or network fetch of mod source in 
 
 ## Merged layouts
 
-`src/mergedLayouts.js` holds the updated Top Bar Plus layout (`TOPBAR_PLUS_LAYOUTS` in `src/topbarPlusUpdate.js`) plus exactly the lines ShowRank v1.0.3 adds to the stock build 6905 layout (the 6905 `mod_christmas_broker` panel is in Top Bar Plus, stock and ShowRank, and appears once). `test/fixtures/layouts/` holds the mod layouts decompiled from the pinned VPKs (VRF 19.2 for ShowRank; Top Bar Plus v5.0xmas needs VRF 21.2) and the stock layouts of builds 6728 (what Top Bar Plus v5.0xmas copied) and 6905 from GameTracking-Deadlock. `test/mergedLayouts.test.js` requires every line of both mods, in order and at the same depth, and nothing that neither mod has.
+`src/mergedLayouts.js` holds the updated Top Bar Plus layout (`TOPBAR_PLUS_LAYOUTS` in `src/topbarPlusUpdate.js`) plus exactly the lines ShowRank v1.1.0 adds to the stock build 6905 layout (the 6905 `mod_christmas_broker` panel is in Top Bar Plus, stock and ShowRank, and appears once). `test/fixtures/layouts/` holds the mod layouts decompiled from the pinned VPKs (VRF 19.2 for ShowRank; Top Bar Plus v5.0xmas needs VRF 21.2) and the stock layouts of builds 6728 (what Top Bar Plus v5.0xmas copied) and 6905 from GameTracking-Deadlock. `test/mergedLayouts.test.js` requires every line of both mods, in order and at the same depth, and nothing that neither mod has.
 
 ## Top Bar Plus update
 

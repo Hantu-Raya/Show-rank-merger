@@ -1,6 +1,6 @@
 # ShowRank + Top Bar Plus merger
 
-ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.1.0 and Top Bar Plus v5.0xmas into one VPK that keeps both. Files are processed in the browser and are not uploaded.
+ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.1.0 and Top Bar Plus v5.0xmas2 into one VPK that keeps both. Files are processed in the browser and are not uploaded.
 
 Live page: https://hantu-raya.github.io/Show-rank-merger/
 
@@ -8,7 +8,7 @@ Live page: https://hantu-raya.github.io/Show-rank-merger/
 
 | Mod | File | GameBanana file |
 | --- | --- | --- |
-| Top Bar Plus v5.0xmas | `v50xmas_top_bar_plus.zip` | [1928684](https://gamebanana.com/mods/download/623518#FileInfo_1928684) |
+| Top Bar Plus v5.0xmas2 | `v50xmas2_top_bar_plus.zip` | [1949072](https://gamebanana.com/mods/download/623518#FileInfo_1949072) |
 | ShowRank v1.1.0 | `showrank_barebones_v110.7z` | [1948436](https://gamebanana.com/mods/download/681028#FileInfo_1948436) |
 | ShowRank v1.1.0 No Missing | `showrank_barebones_no_missing_v110.7z` | [1948435](https://gamebanana.com/mods/download/681028#FileInfo_1948435) |
 
@@ -19,7 +19,7 @@ Only these exact files are accepted. The ShowRank file you add decides the resul
 
 Every file from both mods is copied unchanged, except `citadel_hud_top_bar` and `citadel_hud_top_bar_player`, which both mods replace. Those two come from bundled merged layouts that contain both mods' additions (`src/mergedLayouts.js`), checked against layouts decompiled from both releases.
 
-Top Bar Plus v5.0xmas copies some stock game files. Its stock style copies (`base/citadel_hud_top_bar`, `base/hud`, `base/citadel_hud_item_bar_graph`) already are the current game build (6905, December 10 2026) and pass through unchanged. Its two stock layout copies are still build 6728 plus Top Bar Plus's edits, so in the merged VPK the top bar layouts get Valve's changes up to 6905, including the game's rejuvenator countdown labels next to Top Bar Plus's own timer (`src/topbarPlusUpdate.js`).
+Top Bar Plus v5.0xmas2 copies some stock game files. Two of its stock style copies (`base/citadel_hud_top_bar`, `base/hud`) are still build 6905, so the merged VPK has the build 6947 styles instead (`src/topbarPlusStyles.js`); these include the December 22 2026 Holliday Broker and minimap notice styles. `base/citadel_hud_item_bar_graph` is current and passes through unchanged. Its two stock layout copies are still build 6728 plus Top Bar Plus's edits, so in the merged VPK the top bar layouts get Valve's changes up to 6905 (unchanged in 6947), including the game's rejuvenator countdown labels next to Top Bar Plus's own timer (`src/topbarPlusUpdate.js`).
 
 ## Development
 

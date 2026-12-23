@@ -1,4 +1,4 @@
-// Merged top bar layouts for Top Bar Plus v5.0xmas (build 6905 update) + ShowRank v1.1.0.
+// Merged top bar layouts for Top Bar Plus v5.0xmas2 (build 6905 update) + ShowRank v1.1.0.
 // Each is the updated Top Bar Plus layout (src/topbarPlusUpdate.js) plus exactly the lines ShowRank adds to
 // the stock build 6905 layout; test/mergedLayouts.test.js checks that against layouts decompiled from both pinned VPKs.
 
@@ -9,7 +9,7 @@ export const MERGED_LAYOUT_PATHS = Object.freeze([
 
 export const MERGED_LAYOUTS = Object.freeze({
   alert: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas2 (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -142,7 +142,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas2 (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -286,7 +286,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 `
   }),
   no_missing: Object.freeze({
-    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas2 (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -417,7 +417,7 @@ export const MERGED_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
+    "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- ShowRank Barebones v1.1.0 + Top Bar Plus v5.0xmas2 (build 6905 update) merged layout. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />

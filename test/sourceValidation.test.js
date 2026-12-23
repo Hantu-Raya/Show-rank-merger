@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { gamebananaLinks, PENDING_UPLOAD, SHOWRANK_RELEASES, SHOWRANK_VPK_PATHS, TOPBAR_SOURCE, TOPBAR_VPK_PATHS } from "../src/gamebananaSources.js";
 import { detectShowrankEditionBySha256, findPathProblems, validateShowrankArchive, validateTopbarArchive } from "../src/sourceValidation.js";
 
-test("Top Bar Plus is pinned to the Top Bar Plus v5.0xmas file", () => {
+test("Top Bar Plus is pinned to the Top Bar Plus v5.0xmas2 file", () => {
   assert.deepEqual(
     [TOPBAR_SOURCE.fileId, TOPBAR_SOURCE.fileName, TOPBAR_SOURCE.size, TOPBAR_SOURCE.md5, TOPBAR_SOURCE.sha256, TOPBAR_SOURCE.vpkSha256, TOPBAR_SOURCE.archiveMember],
-    ["1928684", "v50xmas_top_bar_plus.zip", 181494, "bbfc9e34ea582616bfbf46a9a52f6314", "30e50c03f8ffa01a4650cf76f9a69e8c586588702728210d604548811bcf7d8e", "24aa8120d8bcfdb098910b994566dc392bf281065812d941be0bcb16c9f57288", "pak01_dir.vpk"]
+    ["1949072", "v50xmas2_top_bar_plus.zip", 181677, "4c2bfba337689e97bbad32a93e8de03e", "0005e6ec5cde94c88be82cfaac71172eb110cea9edb5d23148af49cc4b8be04c", "74830fc36b85538ed109d03f5b7329b8fc497de0e7787dc92054d52bac7a4c71", "pak01_dir.vpk"]
   );
   assert.equal(TOPBAR_VPK_PATHS.length, 15);
 });
@@ -60,7 +60,7 @@ test("an unknown ShowRank archive is rejected before extraction with the expecte
 test("a wrong Top Bar Plus archive is rejected before extraction with the expected file name", async () => {
   await assert.rejects(
     () => validateTopbarArchive({ name: "v40d_top_bar_plus.zip" }, new Uint8Array(TOPBAR_SOURCE.size)),
-    /not Top Bar Plus v5\.0xmas.*v50xmas_top_bar_plus\.zip/
+    /not Top Bar Plus v5\.0xmas2.*v50xmas2_top_bar_plus\.zip/
   );
 });
 

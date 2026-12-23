@@ -25,7 +25,7 @@ for (const editionId of ["alert", "no_missing"]) {
     const stock = lines(fixture("stock_6905", name));
 
     test(`${editionId} ${name} keeps every updated Top Bar Plus line in order`, () => {
-      assertSubsequence(merged, topbar, "Top Bar Plus v5.0xmas (build 6905 update)");
+      assertSubsequence(merged, topbar, "Top Bar Plus v5.0xmas2 (build 6905 update)");
     });
 
     test(`${editionId} ${name} keeps every ShowRank v1.1.0 line in order`, () => {

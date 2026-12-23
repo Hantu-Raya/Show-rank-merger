@@ -35,7 +35,7 @@ export async function validateTopbarArchive(file, bytesInput) {
   const bytes = toUint8Array(bytesInput, "Archive input");
   const sha256 = await sha256Hex(bytes);
   if (bytes.byteLength !== TOPBAR_SOURCE.size || sha256 !== TOPBAR_SOURCE.sha256) {
-    throw new Error(`This is not Top Bar Plus v5.0xmas. Upload ${TOPBAR_SOURCE.fileName} from GameBanana.`);
+    throw new Error(`This is not Top Bar Plus v5.0xmas2. Upload ${TOPBAR_SOURCE.fileName} from GameBanana.`);
   }
   const { parsed, vpkSha256 } = await readPinnedVpk(bytes, String(file?.name || TOPBAR_SOURCE.fileName), TOPBAR_SOURCE, "Top Bar Plus");
   assertExactInventory(parsed.files, TOPBAR_VPK_PATHS, "Top Bar Plus");

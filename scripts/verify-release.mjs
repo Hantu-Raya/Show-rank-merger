@@ -12,7 +12,7 @@ import { normalizeVpkPath } from "../src/rankMerge.js";
 import { sha256Hex } from "../src/sha256.js";
 import { extractPanoramaLayoutSource } from "../src/source2ResourceReader.js";
 import { validateShowrankArchive, validateTopbarArchive } from "../src/sourceValidation.js";
-import { TOPBAR_PLUS_STOCK_STYLE_SHA256 } from "../src/topbarPlusUpdate.js";
+import { TOPBAR_PLUS_STOCK_STYLE_SHA256, TOPBAR_PLUS_UPDATED_STYLE_PATHS, topbarPlusUpdatedResources } from "../src/topbarPlusUpdate.js";
 import { parseVpk } from "../src/vpkReader.js";
 
 const LOCAL_PATHS = {
@@ -60,13 +60,19 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
   assert.deepEqual([...output.keys()].sort(), [...expectedPaths].sort());
   let copied = 0;
   let stockStyles = 0;
+  let updatedStyles = 0;
   for (const [path, bytes] of output) {
     if (MERGED_LAYOUT_PATHS.includes(path)) {
       assert.equal(extractPanoramaLayoutSource(bytes), MERGED_LAYOUTS[editionId][path], `${path} is not the merged layout`);
       continue;
     }
+    if (TOPBAR_PLUS_UPDATED_STYLE_PATHS.includes(path)) {
+      assert.deepEqual(bytes, topbarPlusUpdatedResources().get(path), `${path} is not the bundled build 6947 style`);
+      updatedStyles += 1;
+      continue;
+    }
     if (path in TOPBAR_PLUS_STOCK_STYLE_SHA256) {
-      assert.equal(await sha256Hex(bytes), TOPBAR_PLUS_STOCK_STYLE_SHA256[path], `${path} is not the pinned build 6905 stock style`);
+      assert.equal(await sha256Hex(bytes), TOPBAR_PLUS_STOCK_STYLE_SHA256[path], `${path} is not the pinned stock style`);
       assert.deepEqual(bytes, topbarFiles.get(path), `${path} changed while copying`);
       stockStyles += 1;
       continue;
@@ -85,9 +91,10 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
     entries: output.size,
     copiedUnchanged: copied,
     stockStylesPassedThrough: Object.keys(TOPBAR_PLUS_STOCK_STYLE_SHA256),
+    stylesUpdatedToBuild6947: TOPBAR_PLUS_UPDATED_STYLE_PATHS,
     mergedLayouts: MERGED_LAYOUT_PATHS
   };
-  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${stockStyles} build 6905 stock styles passed through, 2 merged layouts`);
+  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${stockStyles} stock style passed through, ${updatedStyles} styles updated to build 6947, 2 merged layouts`);
 }
 
 writeFileSync(new URL("report.json", outDir), `${JSON.stringify(report, null, 2)}\n`);

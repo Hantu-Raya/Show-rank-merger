@@ -6,7 +6,7 @@ import { updateTopbarPlusFiles } from "./topbarPlusUpdate.js";
 import { writeVpk } from "./vpkWriter.js";
 
 // Validates both GameBanana archives, then packs one VPK: every Top Bar Plus and ShowRank resource
-// as released, except the Top Bar Plus stock style copies updated to the current game build
+// as released, except the Top Bar Plus stock copies updated to the current game build
 // (src/topbarPlusUpdate.js), plus the merged top bar layouts for the ShowRank edition that was uploaded.
 export async function buildMergedRankVpk({ topbarFile, topbarBytes, showrankFile, showrankBytes }) {
   const topbar = await validateTopbarArchive(topbarFile, topbarBytes);

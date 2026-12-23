@@ -1,17 +1,19 @@
 import { compilePanoramaLayoutResource } from "./source2ResourceWriter.js";
+import { TOPBAR_PLUS_STYLES_BASE64 } from "./topbarPlusStyles.js";
 
-// Top Bar Plus v5.0xmas ships its own stock copies of four game files. Measured against GameTracking-Deadlock:
-// - panorama/styles/base/citadel_hud_top_bar.css, base/hud.css and base/citadel_hud_item_bar_graph.css are the
-//   build 6905 stock styles (identical to GameTracking 37c2518b18 apart from the decompiler banner), so they pass
-//   through byte for byte;
+// Top Bar Plus v5.0xmas2 ships its own copies of stock game files. Measured against GameTracking-Deadlock build 6947:
+// - panorama/styles/base/citadel_hud_top_bar.css and base/hud.css are still the build 6905 stock styles. Build 6938
+//   changed both (Holliday Broker labels, minimap notice, hideout interact), so the merge replaces them with the
+//   build 6947 styles in src/topbarPlusStyles.js;
+// - base/citadel_hud_item_bar_graph.css equals the current stock style and passes through byte for byte;
 // - citadel_hud_top_bar.xml and citadel_hud_top_bar_player.xml are still the build 6728 stock layouts plus Top Bar
 //   Plus's edits (the player layout already carries the 6905 mod_christmas_broker panel). For the merge, they get
 //   the lines Valve changed between builds 6728 and 6905 (rejuvenator tooltips and countdown labels, the kills row
-//   without its icon, the kill streak particle).
+//   without its icon, the kill streak particle). Build 6947 has the same two layouts as 6905.
 // test/topbarPlusUpdate.test.js checks the layouts against the stock layouts of both builds.
 
 export const TOPBAR_PLUS_LAYOUTS = Object.freeze({
-  "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- Top Bar Plus v5.0xmas updated to Deadlock build 6905. Generated for Show-rank-merger; do not edit by hand. -->
+  "panorama/layout/citadel_hud_top_bar.vxml_c": String.raw`<!-- Top Bar Plus v5.0xmas2 updated to Deadlock build 6905. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -128,7 +130,7 @@ export const TOPBAR_PLUS_LAYOUTS = Object.freeze({
 	</CitadelHudTopBar>
 </root>
 `,
-  "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- Top Bar Plus v5.0xmas updated to Deadlock build 6905. Generated for Show-rank-merger; do not edit by hand. -->
+  "panorama/layout/citadel_hud_top_bar_player.vxml_c": String.raw`<!-- Top Bar Plus v5.0xmas2 updated to Deadlock build 6905. Generated for Show-rank-merger; do not edit by hand. -->
 <root>
 	<styles>
 		<include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
@@ -262,23 +264,32 @@ export const TOPBAR_PLUS_LAYOUTS = Object.freeze({
 `
 });
 
-// Stock build 6905 style copies inside Top Bar Plus v5.0xmas, passed through unchanged, with the SHA-256 of each
-// compiled resource. scripts/verify-release.mjs checks the real download against these.
+// The stock style copy inside Top Bar Plus v5.0xmas2 that is still current in build 6947, passed through unchanged, with
+// the SHA-256 of the compiled resource. scripts/verify-release.mjs checks the real download against it.
 export const TOPBAR_PLUS_STOCK_STYLE_SHA256 = Object.freeze({
-  "panorama/styles/base/citadel_hud_item_bar_graph.vcss_c": "8626e58dd3cc0bdff56ebbec48858f003ea2bf1a6ed32be6f1f8c27baf1e7152",
-  "panorama/styles/base/citadel_hud_top_bar.vcss_c": "be02b4c1862100c91a8f5ee532ea6ef9dfe046fbaafd13adea09a5420f3eb452",
-  "panorama/styles/base/hud.vcss_c": "6d6b2df767093c4b352dabe3ff19c107ba2a75c112d7c298d4d5a8b509433f5f"
+  "panorama/styles/base/citadel_hud_item_bar_graph.vcss_c": "8626e58dd3cc0bdff56ebbec48858f003ea2bf1a6ed32be6f1f8c27baf1e7152"
 });
 export const TOPBAR_PLUS_STOCK_STYLE_PATHS = Object.freeze(Object.keys(TOPBAR_PLUS_STOCK_STYLE_SHA256));
+
+// The stock style copies replaced with the build 6947 styles.
+export const TOPBAR_PLUS_UPDATED_STYLE_PATHS = Object.freeze(Object.keys(TOPBAR_PLUS_STYLES_BASE64));
+
+function decodeBase64(text) {
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
 
 export function topbarPlusUpdatedResources() {
   const resources = new Map();
   for (const [path, source] of Object.entries(TOPBAR_PLUS_LAYOUTS)) resources.set(path, compilePanoramaLayoutResource(source));
+  for (const [path, base64] of Object.entries(TOPBAR_PLUS_STYLES_BASE64)) resources.set(path, decodeBase64(base64));
   return resources;
 }
 
-// Replaces the updated layouts in the Top Bar Plus v5.0xmas file list and returns every other file as is,
-// including the stock style copies. Every updated path must be in Top Bar Plus;
+// Replaces the updated layouts and styles in the Top Bar Plus v5.0xmas2 file list and returns every other file as is.
+// Every updated path must be in Top Bar Plus;
 // paths are expected in normalized form (see normalizeVpkPath).
 export function updateTopbarPlusFiles(files) {
   const resources = topbarPlusUpdatedResources();

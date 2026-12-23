@@ -2,7 +2,7 @@
 // constants. When pinning files that are not uploaded yet, set their *_FILE_ID to PENDING_UPLOAD: the page then links the
 // mod page and verify:release needs the local archives.
 export const PENDING_UPLOAD = "PENDING_UPLOAD";
-const TOPBAR_FILE_ID = "1928684";
+const TOPBAR_FILE_ID = "1949072";
 const SHOWRANK_FILE_ID = "1948436";
 const SHOWRANK_NO_MISSING_FILE_ID = "1948435";
 const TOPBAR_MOD_ID = "623518";
@@ -14,14 +14,14 @@ export function gamebananaLinks(modId, fileId) {
 }
 
 export const TOPBAR_SOURCE = Object.freeze({
-  label: "Top Bar Plus v5.0xmas",
+  label: "Top Bar Plus v5.0xmas2",
   fileId: TOPBAR_FILE_ID,
   ...gamebananaLinks(TOPBAR_MOD_ID, TOPBAR_FILE_ID),
-  fileName: "v50xmas_top_bar_plus.zip",
-  size: 181494,
-  md5: "bbfc9e34ea582616bfbf46a9a52f6314",
-  sha256: "30e50c03f8ffa01a4650cf76f9a69e8c586588702728210d604548811bcf7d8e",
-  vpkSha256: "24aa8120d8bcfdb098910b994566dc392bf281065812d941be0bcb16c9f57288",
+  fileName: "v50xmas2_top_bar_plus.zip",
+  size: 181677,
+  md5: "4c2bfba337689e97bbad32a93e8de03e",
+  sha256: "0005e6ec5cde94c88be82cfaac71172eb110cea9edb5d23148af49cc4b8be04c",
+  vpkSha256: "74830fc36b85538ed109d03f5b7329b8fc497de0e7787dc92054d52bac7a4c71",
   archiveMember: "pak01_dir.vpk"
 });
 

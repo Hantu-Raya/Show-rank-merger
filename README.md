@@ -19,7 +19,7 @@ Only these exact files are accepted. The ShowRank file you add decides the resul
 
 Every file from both mods is copied unchanged, except `citadel_hud_top_bar` and `citadel_hud_top_bar_player`, which both mods replace. Those two come from bundled merged layouts that contain both mods' additions (`src/mergedLayouts.js`), checked against layouts decompiled from both releases.
 
-Top Bar Plus v5.0xmas2 copies some stock game files. Two of its stock style copies (`base/citadel_hud_top_bar`, `base/hud`) are still build 6905, so the merged VPK has the build 6947 styles instead (`src/topbarPlusStyles.js`); these include the December 22 2026 Holliday Broker and minimap notice styles. `base/citadel_hud_item_bar_graph` is current and passes through unchanged. Its two stock layout copies are still build 6728 plus Top Bar Plus's edits, so in the merged VPK the top bar layouts get Valve's changes up to 6905 (unchanged in 6947), including the game's rejuvenator countdown labels next to Top Bar Plus's own timer (`src/topbarPlusUpdate.js`).
+Top Bar Plus v5.0xmas2 copies some stock game files. Two of its stock style copies (`base/citadel_hud_top_bar`, `base/hud`) are still build 6905, so the merged VPK has the build 6965 styles instead (`src/topbarPlusStyles.js`); these include the December 22 2026 Holliday Broker and minimap notice styles. `base/citadel_hud_item_bar_graph` is current and passes through unchanged. Its two stock layout copies are still build 6728 plus Top Bar Plus's edits, so in the merged VPK the top bar layouts get Valve's changes up to 6905 (unchanged in 6965), including the game's rejuvenator countdown labels next to Top Bar Plus's own timer (`src/topbarPlusUpdate.js`).
 
 ## Development
 

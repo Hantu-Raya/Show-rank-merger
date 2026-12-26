@@ -67,7 +67,7 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
       continue;
     }
     if (TOPBAR_PLUS_UPDATED_STYLE_PATHS.includes(path)) {
-      assert.deepEqual(bytes, topbarPlusUpdatedResources().get(path), `${path} is not the bundled build 6947 style`);
+      assert.deepEqual(bytes, topbarPlusUpdatedResources().get(path), `${path} is not the bundled build 6965 style`);
       updatedStyles += 1;
       continue;
     }
@@ -91,10 +91,10 @@ for (const [editionId, release] of Object.entries(SHOWRANK_RELEASES)) {
     entries: output.size,
     copiedUnchanged: copied,
     stockStylesPassedThrough: Object.keys(TOPBAR_PLUS_STOCK_STYLE_SHA256),
-    stylesUpdatedToBuild6947: TOPBAR_PLUS_UPDATED_STYLE_PATHS,
+    stylesUpdatedToBuild6965: TOPBAR_PLUS_UPDATED_STYLE_PATHS,
     mergedLayouts: MERGED_LAYOUT_PATHS
   };
-  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${stockStyles} stock style passed through, ${updatedStyles} styles updated to build 6947, 2 merged layouts`);
+  console.log(`OK ${editionId}: ${merged.filename}, ${output.size} entries, ${copied} copied unchanged, ${stockStyles} stock style passed through, ${updatedStyles} styles updated to build 6965, 2 merged layouts`);
 }
 
 writeFileSync(new URL("report.json", outDir), `${JSON.stringify(report, null, 2)}\n`);

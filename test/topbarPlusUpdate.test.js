@@ -16,10 +16,10 @@ import {
 import { assertSubsequence, covers, lines, matchedPairs } from "./helpers/layoutLines.js";
 
 const FIXTURES = new URL("./fixtures/layouts/", import.meta.url);
-// Build 6947 stock styles compiled with sr2compiler (src/topbarPlusStyles.js).
+// Build 6965 stock styles compiled with sr2compiler (src/topbarPlusStyles.js).
 const UPDATED_STYLE_SHA256 = {
   "panorama/styles/base/citadel_hud_top_bar.vcss_c": "b6f78232589b35b4270b85aee696cd31740b6060fbe12f20fda3c3fe54fd58c8",
-  "panorama/styles/base/hud.vcss_c": "d833adf3b98ebd6a2b8275fb23d7177f4308e0a4cd3470ed4a95beef79c9e82a"
+  "panorama/styles/base/hud.vcss_c": "378fd0283bdca963ddc654256fcc8c8e7390b02842e1bd8cceac2beb10edfe54"
 };
 const LAYOUT_NAMES = {
   "panorama/layout/citadel_hud_top_bar.vxml_c": "citadel_hud_top_bar.xml",
@@ -66,7 +66,7 @@ test("the top bar gets both rejuvenator countdowns: Valve's labels and Top Bar P
   assert.match(root, /id="RejuvenationTimer"/);
 });
 
-test("the stale stock styles are replaced with the pinned build 6947 resources", () => {
+test("the stale stock styles are replaced with the pinned build 6965 resources", () => {
   assert.deepEqual([...TOPBAR_PLUS_UPDATED_STYLE_PATHS].sort(), Object.keys(UPDATED_STYLE_SHA256).sort());
   const resources = topbarPlusUpdatedResources();
   for (const [path, sha256] of Object.entries(UPDATED_STYLE_SHA256)) {

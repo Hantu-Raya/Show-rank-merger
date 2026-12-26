@@ -1,15 +1,15 @@
 import { compilePanoramaLayoutResource } from "./source2ResourceWriter.js";
 import { TOPBAR_PLUS_STYLES_BASE64 } from "./topbarPlusStyles.js";
 
-// Top Bar Plus v5.0xmas2 ships its own copies of stock game files. Measured against GameTracking-Deadlock build 6947:
+// Top Bar Plus v5.0xmas2 ships its own copies of stock game files. Measured against GameTracking-Deadlock build 6965:
 // - panorama/styles/base/citadel_hud_top_bar.css and base/hud.css are still the build 6905 stock styles. Build 6938
-//   changed both (Holliday Broker labels, minimap notice, hideout interact), so the merge replaces them with the
-//   build 6947 styles in src/topbarPlusStyles.js;
+//   changed both (Holliday Broker labels, minimap notice, hideout interact) and 6960 changed hud.css again (hideout status effects), so the merge replaces them with the
+//   build 6965 styles in src/topbarPlusStyles.js;
 // - base/citadel_hud_item_bar_graph.css equals the current stock style and passes through byte for byte;
 // - citadel_hud_top_bar.xml and citadel_hud_top_bar_player.xml are still the build 6728 stock layouts plus Top Bar
 //   Plus's edits (the player layout already carries the 6905 mod_christmas_broker panel). For the merge, they get
 //   the lines Valve changed between builds 6728 and 6905 (rejuvenator tooltips and countdown labels, the kills row
-//   without its icon, the kill streak particle). Build 6947 has the same two layouts as 6905.
+//   without its icon, the kill streak particle). Build 6965 has the same two layouts as 6905.
 // test/topbarPlusUpdate.test.js checks the layouts against the stock layouts of both builds.
 
 export const TOPBAR_PLUS_LAYOUTS = Object.freeze({
@@ -264,14 +264,14 @@ export const TOPBAR_PLUS_LAYOUTS = Object.freeze({
 `
 });
 
-// The stock style copy inside Top Bar Plus v5.0xmas2 that is still current in build 6947, passed through unchanged, with
+// The stock style copy inside Top Bar Plus v5.0xmas2 that is still current in build 6965, passed through unchanged, with
 // the SHA-256 of the compiled resource. scripts/verify-release.mjs checks the real download against it.
 export const TOPBAR_PLUS_STOCK_STYLE_SHA256 = Object.freeze({
   "panorama/styles/base/citadel_hud_item_bar_graph.vcss_c": "8626e58dd3cc0bdff56ebbec48858f003ea2bf1a6ed32be6f1f8c27baf1e7152"
 });
 export const TOPBAR_PLUS_STOCK_STYLE_PATHS = Object.freeze(Object.keys(TOPBAR_PLUS_STOCK_STYLE_SHA256));
 
-// The stock style copies replaced with the build 6947 styles.
+// The stock style copies replaced with the build 6965 styles.
 export const TOPBAR_PLUS_UPDATED_STYLE_PATHS = Object.freeze(Object.keys(TOPBAR_PLUS_STYLES_BASE64));
 
 function decodeBase64(text) {

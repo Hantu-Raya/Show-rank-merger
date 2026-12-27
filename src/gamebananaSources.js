@@ -3,8 +3,8 @@
 // mod page and verify:release needs the local archives.
 export const PENDING_UPLOAD = "PENDING_UPLOAD";
 const TOPBAR_FILE_ID = "1949072";
-const SHOWRANK_FILE_ID = "1948436";
-const SHOWRANK_NO_MISSING_FILE_ID = "1948435";
+const SHOWRANK_FILE_ID = "1958033";
+const SHOWRANK_NO_MISSING_FILE_ID = "1958032";
 const TOPBAR_MOD_ID = "623518";
 const SHOWRANK_MOD_ID = "681028";
 
@@ -29,26 +29,26 @@ export const TOPBAR_SOURCE = Object.freeze({
 // It never refers to missing rank or API data.
 export const SHOWRANK_RELEASES = Object.freeze({
   alert: Object.freeze({
-    label: "ShowRank v1.1.0",
+    label: "ShowRank v1.2.1",
     fileId: SHOWRANK_FILE_ID,
     ...gamebananaLinks(SHOWRANK_MOD_ID, SHOWRANK_FILE_ID),
-    fileName: "showrank_barebones_v110.7z",
-    size: 52822,
-    md5: "7dfce433487ed65c3a215911214936d8",
-    sha256: "2ed66fe4345e93be868f0cb1a6aa636294b35ff2086df2089da65fb8c03c7243",
-    vpkSha256: "e072148ba3a1a4e1d589810a87823f2e257877d449667c75498600f4722b673b",
+    fileName: "showrank_barebones_v121.7z",
+    size: 54325,
+    md5: "8ee22c98431e72a046b1a12f71ba0569",
+    sha256: "c18658ffb15bf5faf7d6efe064ce1f9b78aa16d55d61793adb046588bb05e2de",
+    vpkSha256: "b739ad0d917129b80a92033d3d6805a12b49b82f1ead5b397a8a9df5a803ed8b",
     archiveMember: "showrank_barebones_dir.vpk",
     outputFileName: "topbar_rank_barebones_dir.vpk"
   }),
   no_missing: Object.freeze({
-    label: "ShowRank v1.1.0 No Missing",
+    label: "ShowRank v1.2.1 No Missing",
     fileId: SHOWRANK_NO_MISSING_FILE_ID,
     ...gamebananaLinks(SHOWRANK_MOD_ID, SHOWRANK_NO_MISSING_FILE_ID),
-    fileName: "showrank_barebones_no_missing_v110.7z",
-    size: 50955,
-    md5: "1ecf60123381c5c20496114fb83d5e0b",
-    sha256: "e3e70b3349a8030b757d93cb80c80e85dd0eee39816391347d5786ba07dc7648",
-    vpkSha256: "56dbf4a945c4787359afce3052c0336968d748898d5c4fe8db89a57cd1b590c9",
+    fileName: "showrank_barebones_no_missing_v121.7z",
+    size: 52439,
+    md5: "5b1c03f843a0b98599b05871eb9db873",
+    sha256: "321deb4079f1be34d3e903e25f3ae518b3c12f3a6f74208db36b377abeddae8a",
+    vpkSha256: "ccffd16acfd42ebf6699002963c97f87eaffbf500d83db1364aa5050ddde7add",
     archiveMember: "showrank_barebones_no_missing_dir.vpk",
     outputFileName: "topbar_rank_barebones_no_missing_dir.vpk"
   })

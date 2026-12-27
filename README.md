@@ -1,6 +1,6 @@
 # ShowRank + Top Bar Plus merger
 
-ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.1.0 and Top Bar Plus v5.0xmas2 into one VPK that keeps both. Files are processed in the browser and are not uploaded.
+ShowRank and Top Bar Plus both replace Deadlock's two top bar layouts, so with both installed one of them loses its top bar changes. This static page combines ShowRank v1.2.1 and Top Bar Plus v5.0xmas2 into one VPK that keeps both. Files are processed in the browser and are not uploaded.
 
 Live page: https://hantu-raya.github.io/Show-rank-merger/
 
@@ -9,8 +9,8 @@ Live page: https://hantu-raya.github.io/Show-rank-merger/
 | Mod | File | GameBanana file |
 | --- | --- | --- |
 | Top Bar Plus v5.0xmas2 | `v50xmas2_top_bar_plus.zip` | [1949072](https://gamebanana.com/mods/download/623518#FileInfo_1949072) |
-| ShowRank v1.1.0 | `showrank_barebones_v110.7z` | [1948436](https://gamebanana.com/mods/download/681028#FileInfo_1948436) |
-| ShowRank v1.1.0 No Missing | `showrank_barebones_no_missing_v110.7z` | [1948435](https://gamebanana.com/mods/download/681028#FileInfo_1948435) |
+| ShowRank v1.2.1 | `showrank_barebones_v121.7z` | [1958033](https://gamebanana.com/mods/download/681028#FileInfo_1958033) |
+| ShowRank v1.2.1 No Missing | `showrank_barebones_no_missing_v121.7z` | [1958032](https://gamebanana.com/mods/download/681028#FileInfo_1958032) |
 
 
 Only these exact files are accepted. The ShowRank file you add decides the result: `topbar_rank_barebones_dir.vpk` or `topbar_rank_barebones_no_missing_dir.vpk`.

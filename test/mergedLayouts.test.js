@@ -21,15 +21,15 @@ for (const editionId of ["alert", "no_missing"]) {
     const name = LAYOUT_NAMES[path];
     const merged = lines(MERGED_LAYOUTS[editionId][path]);
     const topbar = lines(TOPBAR_PLUS_LAYOUTS[path]);
-    const showrank = lines(fixture(`showrank_v1_1_0_${editionId}`, name));
+    const showrank = lines(fixture(`showrank_v1_2_1_${editionId}`, name));
     const stock = lines(fixture("stock_6905", name));
 
     test(`${editionId} ${name} keeps every updated Top Bar Plus line in order`, () => {
       assertSubsequence(merged, topbar, "Top Bar Plus v5.0xmas2 (build 6905 update)");
     });
 
-    test(`${editionId} ${name} keeps every ShowRank v1.1.0 line in order`, () => {
-      assertSubsequence(merged, showrank, "ShowRank v1.1.0");
+    test(`${editionId} ${name} keeps every ShowRank v1.2.1 line in order`, () => {
+      assertSubsequence(merged, showrank, "ShowRank v1.2.1");
     });
 
     test(`${editionId} ${name} adds nothing that neither mod has, and nothing twice`, () => {

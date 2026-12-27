@@ -12,12 +12,12 @@ test("Top Bar Plus is pinned to the Top Bar Plus v5.0xmas2 file", () => {
   assert.equal(TOPBAR_VPK_PATHS.length, 15);
 });
 
-test("ShowRank is pinned to the ShowRank v1.1.0 files", () => {
+test("ShowRank is pinned to the ShowRank v1.2.1 files", () => {
   assert.deepEqual(
     Object.entries(SHOWRANK_RELEASES).map(([editionId, release]) => [editionId, release.fileId, release.fileName, release.size, release.md5, release.sha256, release.vpkSha256, release.archiveMember]),
     [
-      ["alert", "1948436", "showrank_barebones_v110.7z", 52822, "7dfce433487ed65c3a215911214936d8", "2ed66fe4345e93be868f0cb1a6aa636294b35ff2086df2089da65fb8c03c7243", "e072148ba3a1a4e1d589810a87823f2e257877d449667c75498600f4722b673b", "showrank_barebones_dir.vpk"],
-      ["no_missing", "1948435", "showrank_barebones_no_missing_v110.7z", 50955, "1ecf60123381c5c20496114fb83d5e0b", "e3e70b3349a8030b757d93cb80c80e85dd0eee39816391347d5786ba07dc7648", "56dbf4a945c4787359afce3052c0336968d748898d5c4fe8db89a57cd1b590c9", "showrank_barebones_no_missing_dir.vpk"]
+      ["alert", "1958033", "showrank_barebones_v121.7z", 54325, "8ee22c98431e72a046b1a12f71ba0569", "c18658ffb15bf5faf7d6efe064ce1f9b78aa16d55d61793adb046588bb05e2de", "b739ad0d917129b80a92033d3d6805a12b49b82f1ead5b397a8a9df5a803ed8b", "showrank_barebones_dir.vpk"],
+      ["no_missing", "1958032", "showrank_barebones_no_missing_v121.7z", 52439, "5b1c03f843a0b98599b05871eb9db873", "321deb4079f1be34d3e903e25f3ae518b3c12f3a6f74208db36b377abeddae8a", "ccffd16acfd42ebf6699002963c97f87eaffbf500d83db1364aa5050ddde7add", "showrank_barebones_no_missing_dir.vpk"]
     ]
   );
   assert.equal(SHOWRANK_VPK_PATHS.length, 10);
@@ -53,7 +53,7 @@ test("the ShowRank archive hash decides the edition", () => {
 test("an unknown ShowRank archive is rejected before extraction with the expected file names", async () => {
   await assert.rejects(
     () => validateShowrankArchive({ name: "showrank_barebones_10_11.7z" }, new Uint8Array(16)),
-    /not ShowRank v1\.1\.0.*showrank_barebones_v110\.7z.*showrank_barebones_no_missing_v110\.7z/
+    /not ShowRank v1\.2\.1.*showrank_barebones_v121\.7z.*showrank_barebones_no_missing_v121\.7z/
   );
 });
 
